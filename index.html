@@ -244,18 +244,14 @@ footer .legal{grid-column:1/-1;border-top:1px solid #ffffff26;padding-top:18px;f
         <li><b>Horário</b><span>Segunda a sexta, das 9h às 18h, com hora marcada.</span></li>
       </ul>
     </div>
-    <form id="f" novalidate method="POST" action="https://formsubmit.co/jadeegitoadv32@gmail.com">
-      <input type="hidden" name="_subject" value="Novo contato pelo site JD Advocacia">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://jdadvocacia.github.io/#enviado">
+    <form id="f" novalidate>
       <label for="nome">Nome completo<input id="nome" name="nome" required autocomplete="name"></label>
       <label for="tel">Telefone ou WhatsApp<input id="tel" name="tel" type="tel" required autocomplete="tel"></label>
-      <label for="email">E-mail<input id="email" name="email" type="email" autocomplete="email"><input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off"></label>
+      <label for="email">E-mail<input id="email" name="email" type="email" autocomplete="email"></label>
       <label for="assunto">Assunto<select id="assunto" name="assunto"></select></label>
       <label for="msg">Descreva brevemente a situação<textarea id="msg" name="msg"></textarea></label>
-      <label class="check" for="lgpd"><input id="lgpd" type="checkbox" required>Autorizo o uso destes dados apenas para retorno do contato, conforme a LGPD.</label>
-      <button class="btn" type="submit">Enviar mensagem</button>
+      <label class="check" for="lgpd"><input id="lgpd" type="checkbox" required>Autorizo o uso destes dados apenas para retorno do contato, conforme a LGPD. A mensagem será aberta no WhatsApp para você enviar.</label>
+      <button class="btn" type="submit">Enviar pelo WhatsApp</button>
       <p id="ok" role="status"></p>
     </form>
   </div>
@@ -312,17 +308,22 @@ document.getElementById('postList').innerHTML = posts.map(([c,t,d]) => `<article
 
 const f = document.getElementById('f'), ok = document.getElementById('ok');
 f.addEventListener('submit', e => {
-  if (!f.nome.value.trim() || !f.tel.value.trim() || !f.lgpd.checked) {
-    e.preventDefault();
-    ok.style.display = 'block';
-    ok.textContent = 'Preencha nome, telefone e a autorização de uso dos dados.';
-  }
-});
-if (location.hash === '#enviado') {
+  e.preventDefault();
   ok.style.display = 'block';
-  ok.textContent = 'Mensagem enviada. Retornaremos em breve para agendar o atendimento.';
-  document.getElementById('contato').scrollIntoView();
-}
+  if (!f.nome.value.trim() || !f.tel.value.trim() || !f.lgpd.checked) {
+    ok.textContent = 'Preencha nome, telefone e a autorização de uso dos dados.';
+    return;
+  }
+  const t = ['Olá, vim pelo site da JD Advocacia.',
+    'Nome: ' + f.nome.value.trim(),
+    'Telefone: ' + f.tel.value.trim(),
+    f.email.value.trim() ? 'E-mail: ' + f.email.value.trim() : '',
+    'Assunto: ' + f.assunto.value,
+    f.msg.value.trim() ? 'Mensagem: ' + f.msg.value.trim() : ''].filter(Boolean).join('\n');
+  const url = 'https://wa.me/5562981341785?text=' + encodeURIComponent(t);
+  ok.textContent = 'Abrindo o WhatsApp com a sua mensagem. Basta tocar em enviar.';
+  if (!window.open(url, '_blank')) location.href = url;
+});
 }
 </script>
 </body>
