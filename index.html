@@ -112,7 +112,9 @@ nav a:hover,nav a:focus-visible{background:#ffffff1a;color:#fff}
 .post{background:var(--bg);padding:24px;border:1px solid var(--line);border-radius:4px}
 .post span{font-size:14px;color:var(--acc);font-weight:600}
 .post h3{margin:8px 0 10px;font-size:22px}
-.post p{color:var(--soft);font-size:15.5px;margin:0}
+.post{display:block;text-decoration:none;color:inherit}.post:hover{border-color:var(--acc)}
+.post p{color:var(--soft);font-size:15.5px;margin:0 0 12px}
+.post b{color:var(--acc);font-weight:600;font-size:15px}
 
 /* contato */
 form{display:grid;gap:14px}
@@ -253,7 +255,6 @@ footer .legal{grid-column:1/-1;border-top:1px solid #ffffff26;padding-top:18px;f
     <h2>Conteúdos jurídicos</h2>
     <p>Textos informativos para ajudar você a entender seus direitos nas relações de família.</p>
     <div class="posts" id="postList"></div>
-    <p class="note">Títulos de exemplo para a seção de artigos.</p>
   </div>
 </section>
 
@@ -325,11 +326,11 @@ const steps = [
 document.getElementById('stepList').innerHTML = steps.map(([t,d],n) => `<div class="step"><b>${n+1}</b><h3>${t}</h3><p>${d}</p></div>`).join('');
 
 const posts = [
-  ["Guarda", "Guarda compartilhada: o que muda na rotina dos filhos", "Entenda como funciona a divisão de responsabilidades entre os pais."],
-  ["Pensão", "Pensão alimentícia: quando é possível pedir revisão", "Situações em que o valor pode ser aumentado ou reduzido."],
-  ["Divórcio", "Divórcio em cartório: quando é possível e como funciona", "Os requisitos para o divórcio extrajudicial e os documentos necessários."]
+  ["Gestação", "Alimentos gravídicos: a pensão durante a gravidez", "Quem pode pedir, o que cobre e o que acontece depois do nascimento.", "artigos/alimentos-gravidicos.html"],
+  ["Guarda", "Guarda compartilhada: o que muda na rotina dos filhos", "Entenda como funciona a divisão de responsabilidades entre os pais.", "artigos/guarda-compartilhada.html"],
+  ["Pensão", "Pensão alimentícia: quando é possível pedir revisão", "Situações em que o valor pode ser aumentado, reduzido ou encerrado.", "artigos/revisao-de-pensao.html"]
 ];
-document.getElementById('postList').innerHTML = posts.map(([c,t,d]) => `<article class="post"><span>${c}</span><h3>${t}</h3><p>${d}</p></article>`).join('');
+document.getElementById('postList').innerHTML = posts.map(([c,t,d,u]) => `<a class="post" href="${u}"><span>${c}</span><h3>${t}</h3><p>${d}</p><b>Ler artigo →</b></a>`).join('');
 
 const f = document.getElementById('f'), ok = document.getElementById('ok');
 f.addEventListener('submit', e => {
