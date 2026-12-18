@@ -320,7 +320,10 @@ f.addEventListener('submit', e => {
     headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
     body: JSON.stringify({_subject: 'Novo contato pelo site JD Advocacia', _template: 'table', _captcha: 'false', Nome: f.nome.value, Telefone: f.tel.value, 'E-mail': f.email.value, Assunto: f.assunto.value, Mensagem: f.msg.value})
   }).then(r => r.json()).then(d => {
-    if (String(d.success) !== 'true') throw 0;
+    if (String(d.success) !== 'true') {
+      if (/activat/i.test(d.message || '')) { ok.textContent = 'Formulário em ativação: confira o e-mail do escritório para confirmar o recebimento.'; return; }
+      throw 0;
+    }
     ok.textContent = 'Mensagem enviada. Retornaremos em breve para agendar o atendimento.';
     f.reset();
   }).catch(() => {
