@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://*.supabase.co wss://*.supabase.co; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Painel · JD Advocacia</title>
+<meta name="theme-color" content="#0f3b44">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230f3b44'/%3E%3Ctext x='16' y='22' font-family='Georgia,serif' font-size='16' fill='%23ffffff' text-anchor='middle'%3EJD%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="painel.css">
+</head>
+<body>
+
+<!-- Login -->
+<section id="tela-login" class="tela centro" hidden>
+  <form id="form-login" class="cartao estreito" autocomplete="on">
+    <div class="marca">JD <span>Advocacia</span></div>
+    <h1>Painel do escritório</h1>
+    <p class="suave">Área restrita.</p>
+    <label>E-mail<input type="email" name="email" required autocomplete="username"></label>
+    <label>Senha<input type="password" name="senha" required autocomplete="current-password"></label>
+    <button class="btn primario" type="submit">Entrar</button>
+    <button class="btn link" type="button" id="btn-esqueci">Esqueci a senha</button>
+    <p class="msg" id="msg-login" role="alert"></p>
+  </form>
+</section>
+
+<!-- Nova senha (link de recuperação) -->
+<section id="tela-senha" class="tela centro" hidden>
+  <form id="form-senha" class="cartao estreito">
+    <h1>Nova senha</h1>
+    <label>Nova senha (mínimo 12 caracteres)<input type="password" name="senha" minlength="12" required autocomplete="new-password"></label>
+    <button class="btn primario" type="submit">Salvar senha</button>
+    <p class="msg" id="msg-senha" role="alert"></p>
+  </form>
+</section>
+
+<!-- Verificação em duas etapas -->
+<section id="tela-2fa" class="tela centro" hidden>
+  <form id="form-2fa" class="cartao estreito">
+    <h1>Verificação em duas etapas</h1>
+    <div id="cadastro-2fa" hidden>
+      <p>Primeiro acesso: abra o app autenticador no celular (Google Authenticator, Microsoft Authenticator ou similar), escaneie o código abaixo e digite os 6 números que aparecerem.</p>
+      <img id="qr-2fa" alt="QR code do autenticador" width="200" height="200">
+      <p class="suave pequeno">Se não conseguir escanear, digite esta chave no app: <code id="chave-2fa"></code></p>
+    </div>
+    <p id="texto-2fa">Digite o código de 6 números do seu app autenticador.</p>
+    <label>Código<input name="codigo" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code"></label>
+    <button class="btn primario" type="submit">Confirmar</button>
+    <button class="btn link" type="button" data-acao="sair">Sair</button>
+    <p class="msg" id="msg-2fa" role="alert"></p>
+  </form>
+</section>
+
+<!-- Sem configuração -->
+<section id="tela-config" class="tela centro" hidden>
+  <div class="cartao estreito">
+    <h1>Painel ainda não conectado</h1>
+    <p>Falta preencher o endereço e a chave pública do Supabase em <code>painel/config.js</code>.</p>
+  </div>
+</section>
+
+<!-- Aplicativo -->
+<div id="app" hidden>
+  <header class="topo">
+    <div class="marca">JD <span>Advocacia</span></div>
+    <nav id="menu" aria-label="Seções"></nav>
+    <div class="topo-acoes">
+      <button class="btn fantasma" type="button" data-acao="backup" title="Baixar uma cópia de todos os dados">Baixar cópia</button>
+      <button class="btn fantasma" type="button" data-acao="sair">Sair</button>
+    </div>
+  </header>
+  <main id="conteudo" tabindex="-1"></main>
+</div>
+
+<dialog id="dlg">
+  <form id="dlg-form" method="dialog">
+    <h2 id="dlg-titulo"></h2>
+    <div id="dlg-campos" class="grade-campos"></div>
+    <div id="dlg-extra"></div>
+    <p class="msg" id="dlg-msg" role="alert"></p>
+    <div class="dlg-botoes">
+      <button class="btn perigo" type="button" id="dlg-apagar" hidden>Apagar</button>
+      <span class="espaco"></span>
+      <button class="btn" type="button" value="cancelar" id="dlg-cancelar">Cancelar</button>
+      <button class="btn primario" type="submit" id="dlg-salvar">Salvar</button>
+    </div>
+  </form>
+</dialog>
+
+<div id="aviso" class="aviso" role="status" hidden></div>
+
+<script src="vendor/supabase-2.120.1.js"></script>
+<script src="config.js"></script>
+<script src="painel.js"></script>
+</body>
+</html>
