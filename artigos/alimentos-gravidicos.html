@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alimentos gravídicos | JD Advocacia</title>
+<meta name="description" content="O que são alimentos gravídicos, quem pode pedir, o que cobrem e como funciona o pedido durante a gravidez, segundo a Lei 11.804/2008.">
+<meta name="claude:search" content="Artigo informativo sobre alimentos gravídicos, a pensão paga durante a gravidez. Explica quem pode pedir, o que cobre, como provar a paternidade e o que acontece após o nascimento. Página de texto sóbria em verde-petróleo e branco.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1416);
+--ink:light-dark(#141a1c,#e9eeee);
+--soft:light-dark(#4a5558,#a9b5b7);
+--deep:#0f3b44;
+--deep2:#0a2a31;
+--on:#f3f6f5;
+--acc:#c8553d;
+--panel:light-dark(#eef3f2,#142125);
+--line:light-dark(#d7e0df,#24363a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.05;margin:0 0 .5em}
+h1{font-size:clamp(36px,5vw,54px)}
+h2{font-size:clamp(30px,3.6vw,44px)}
+h3{font-size:24px;line-height:1.15}
+p{margin:0 0 1em;max-width:66ch}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.dark{background:var(--deep);color:var(--on)}
+.dark p{color:#cfdcda}
+.panel{background:var(--panel)}
+
+/* nav */
+header{position:sticky;top:0;z-index:5;background:var(--deep2);color:var(--on)}
+header .wrap{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:12px max(5vw,16px);max-width:none}
+.logo{font-family:"DM Serif Display",Georgia,serif;font-size:24px;text-decoration:none;display:flex;align-items:center;gap:10px;margin-right:auto}
+.logo b{display:grid;place-items:center;width:40px;height:40px;border:1.5px solid #c9d8d5;font-weight:400;font-size:18px}
+nav{display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:6px;font-size:15px;color:#d5e2e0}
+nav a:hover,nav a:focus-visible{background:#ffffff1a;color:#fff}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border-radius:6px;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;border:0;font:600 16px Inter,sans-serif;cursor:pointer}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;border:1.5px solid #c9d8d5;color:var(--on)}
+:focus-visible{outline:3px solid #f0a08e;outline-offset:2px}
+
+/* hero */
+.hero{background:var(--deep);color:var(--on);padding-top:clamp(36px,5vw,72px);padding-bottom:0}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,56px);align-items:end}
+.hero-text{padding-bottom:clamp(40px,6vw,88px)}
+.hero p.lead{font-size:18px;color:#d3e0de}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.hero small{display:block;margin-top:22px;color:#9fb7b3;font-size:14px}
+.art svg{width:100%;height:auto}
+@media(max-width:820px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero-text{padding-bottom:0}.art{max-width:520px}}
+
+/* sobre */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+@media(max-width:820px){.two{grid-template-columns:minmax(0,1fr)}}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:2px;background:var(--line);margin-top:8px}
+.facts div{background:var(--bg);padding:20px}
+.facts strong{display:block;font-family:"DM Serif Display",Georgia,serif;font-size:22px;font-weight:400;line-height:1.2;margin-bottom:4px}
+.facts span{color:var(--soft);font-size:15px}
+
+/* areas */
+.areas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:0;border-top:1px solid var(--line)}
+.area{padding:28px 24px 28px 0;border-bottom:1px solid var(--line)}
+.area svg{width:36px;height:36px;color:var(--acc);margin-bottom:14px}
+.area p{color:var(--soft);margin:0}
+.note{font-size:14px;color:var(--soft);margin-top:18px}
+
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:24px;counter-reset:s;margin-top:28px}
+.step{border-top:2px solid #ffffff40;padding-top:18px}
+.step b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:40px;color:#f0a08e;line-height:1}
+.step h3{margin:10px 0 8px;font-size:22px}
+.step p{font-size:15.5px}
+
+
+/* artigos */
+.posts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px}
+.post{background:var(--bg);padding:24px;border:1px solid var(--line);border-radius:4px}
+.post span{font-size:14px;color:var(--acc);font-weight:600}
+.post h3{margin:8px 0 10px;font-size:22px}
+.post p{color:var(--soft);font-size:15.5px;margin:0}
+
+/* contato */
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:15px;font-weight:500}
+input,select,textarea{font:16px Inter,sans-serif;padding:12px 14px;min-height:46px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%}
+textarea{min-height:130px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14.5px;color:var(--soft)}
+.check input{width:22px;min-height:22px;height:22px;flex:none;margin-top:2px}
+#ok{display:none;background:var(--panel);border-left:4px solid var(--acc);padding:14px 16px}
+.contact-list{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+.contact-list li{display:grid;gap:2px}
+.contact-list b{font-weight:600}
+.contact-list span{color:var(--soft)}
+
+footer{background:var(--deep2);color:#b9cbc8;font-size:14.5px}
+footer .wrap{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+footer p{margin:0 0 .5em}
+footer .legal{grid-column:1/-1;border-top:1px solid #ffffff26;padding-top:18px;font-size:13.5px;color:#93aaa6}
+</style>
+article.txt{max-width:720px;margin:0 auto}
+article.txt h2{font-size:clamp(26px,3vw,34px);margin-top:1.4em}
+article.txt li{margin-bottom:.5em}
+.meta{color:#cfdcda;font-size:15px}
+.box{background:var(--panel);border-left:4px solid var(--acc);padding:18px 20px;margin:1.5em 0}
+.box p{margin:0}
+.back{display:inline-block;margin-bottom:18px;color:#cfdcda}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <a class="logo" href="../#inicio"><b>JD</b>JD Advocacia</a>
+    <nav aria-label="Seções">
+      <a href="../#escritorio">O escritório</a>
+      <a href="../#areas">Direito de Família</a>
+      <a href="../#atendimento">Atendimento</a>
+      <a href="../#conteudos">Conteúdos</a>
+      <a href="../#contato">Contato</a>
+    </nav>
+  </div>
+</header>
+<main>
+<section class="band dark">
+  <div class="wrap" style="max-width:720px">
+    <a class="back" href="../#conteudos">← Conteúdos jurídicos</a>
+    <h1>Alimentos gravídicos: a pensão durante a gravidez</h1>
+    <p class="meta">Direito de Família · Lei nº 11.804/2008</p>
+  </div>
+</section>
+<section class="band">
+<article class="txt">
+  <p>A responsabilidade pelo sustento de um filho começa antes do nascimento. A Lei nº 11.804/2008 garante à gestante o direito de pedir ao futuro pai que ajude a custear as despesas da gravidez. Essa ajuda se chama <strong>alimentos gravídicos</strong>.</p>
+
+  <h2>O que são alimentos gravídicos</h2>
+  <p>São valores pagos durante a gestação para cobrir as despesas adicionais do período, da concepção ao parto. Eles existem para proteger a gestante e o bebê que vai nascer.</p>
+
+  <h2>O que eles cobrem</h2>
+  <p>A lei cita, entre outras, as seguintes despesas:</p>
+  <ul>
+    <li>alimentação especial;</li>
+    <li>assistência médica e psicológica;</li>
+    <li>exames complementares;</li>
+    <li>internações e parto;</li>
+    <li>medicamentos e outras prescrições preventivas e terapêuticas indispensáveis, a critério do médico;</li>
+    <li>outras despesas que o juiz considere pertinentes.</li>
+  </ul>
+
+  <h2>Quem paga e quanto</h2>
+  <p>As despesas são divididas entre o futuro pai e a gestante, na proporção dos recursos de cada um. O valor é definido pelo juiz conforme a necessidade da gestante e a possibilidade de quem vai pagar.</p>
+
+  <h2>É preciso exame de DNA?</h2>
+  <p>Não. Durante a gravidez, a lei não exige prova definitiva da paternidade. Basta que o juiz se convença de que há <strong>indícios</strong> de que o homem indicado é o pai. Podem servir como indícios, por exemplo:</p>
+  <ul>
+    <li>mensagens, fotos e publicações que mostrem o relacionamento;</li>
+    <li>testemunhas que conheciam o casal;</li>
+    <li>comprovantes de que moravam juntos ou viajavam juntos.</li>
+  </ul>
+  <p>Depois de citado, o suposto pai tem 5 dias para apresentar sua resposta no processo.</p>
+
+  <h2>E depois que o bebê nasce?</h2>
+  <p>Com o nascimento com vida, os alimentos gravídicos se convertem automaticamente em <strong>pensão alimentícia</strong> em favor da criança. Não é preciso abrir um novo processo. O valor continua o mesmo até que uma das partes peça a revisão.</p>
+  <p>Se houver dúvida sobre a paternidade, ela pode ser discutida depois do nascimento, em uma ação própria.</p>
+
+  <h2>Quando pedir</h2>
+  <p>O pedido pode ser feito a qualquer momento da gestação. Quanto antes ele for feito, antes o juiz pode fixar os valores, já que os alimentos se destinam às despesas da gravidez.</p>
+
+  <h2>Documentos que ajudam</h2>
+  <ul>
+    <li>documento de identidade e CPF da gestante;</li>
+    <li>comprovante da gravidez (exame ou laudo médico);</li>
+    <li>dados do futuro pai que você tiver, como nome, endereço e local de trabalho;</li>
+    <li>provas do relacionamento (mensagens, fotos, testemunhas);</li>
+    <li>comprovantes das despesas da gravidez e da sua renda.</li>
+  </ul>
+
+  <div class="box"><p>Este texto tem caráter informativo e não substitui a análise de um caso concreto. Cada situação tem particularidades que devem ser avaliadas por um advogado.</p></div>
+
+  <p><a class="btn" href="../#contato">Falar com o escritório</a></p>
+</article>
+</section>
+</main>
+<footer class="band">
+  <div class="wrap">
+    <div>
+      <p style="font-family:'DM Serif Display',Georgia,serif;font-size:24px;color:#fff">JD Advocacia</p>
+      <p>Jade Duarte do Egito Thiago · OAB/GO 53.494</p><p>Goiânia/GO · atendimento on-line</p><p>(62) 98134-1785 · jadeegitoadv32@gmail.com</p>
+    </div>
+    <div>
+      <p><a href="../#areas">Direito de Família</a></p>
+      <p><a href="../#atendimento">Atendimento</a></p>
+      <p><a href="../#contato">Contato</a></p>
+    </div>
+    <div>
+      <p>Política de privacidade</p>
+      <p>Aviso de cookies</p>
+    </div>
+    <p class="legal">Este site tem caráter exclusivamente informativo, conforme o Código de Ética e Disciplina da OAB e o Provimento nº 205/2021 do Conselho Federal da OAB. As informações aqui publicadas não constituem consulta jurídica e não garantem resultados. © 2026 JD Advocacia.</p>
+  </div>
+</footer>
+</body>
+</html>
